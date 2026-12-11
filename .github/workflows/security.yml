@@ -1,0 +1,24 @@
+name: Security audit
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # Production dependencies only. Fails on high/critical advisories.
+      # Awareness check: postcss bundled inside next@15 is a known high
+      # (build-time only) that needs Next 16 to clear, so this step reports
+      # but doesn't block the push.
+      - name: npm audit
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
