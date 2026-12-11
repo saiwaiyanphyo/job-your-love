@@ -57,6 +57,36 @@ Built with **Next.js (App Router) + TypeScript** and **Tailwind CSS**, deployed 
 
 ---
 
+## Getting started
+
+You need Node.js 20+ and a free [Supabase](https://supabase.com) project (for sign-in). A Gemini API key is only needed for the AI email import.
+
+```bash
+git clone https://github.com/saiwaiyanphyo/job-your-love.git
+cd job-your-love
+npm install
+
+# Env vars: fill in your Supabase URL + anon key (and AI key if you want email import)
+cp .env.example .env.local
+cp .dev.vars.example .dev.vars
+
+# Create the local D1 database tables
+npx wrangler d1 migrations apply job-your-love --local
+
+# Generate Cloudflare binding types (needed before the first build;
+# the generated file is git-ignored, so a fresh clone won't have it)
+npm run cf-typegen
+
+npm run dev        # http://localhost:3000
+npm run build      # production build check
+```
+
+### Analytics (optional)
+
+Page views are tracked with [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) (no cookies). Create a site in the Cloudflare dashboard under **Analytics & Logs → Web Analytics**, then set `NEXT_PUBLIC_CF_ANALYTICS_TOKEN` in `.env.local` before running `npm run deploy`. It's read at build time; when it's empty, no analytics script is loaded.
+
+---
+
 ## Data & deployment
 
 | Concern | Where |
@@ -80,6 +110,14 @@ npm run deploy
 ```
 
 After changing bindings in `wrangler.jsonc`, regenerate types with `npm run cf-typegen`.
+
+---
+
+## Team
+
+Team-04 · [AI & Vibe Coding Tour](https://vibecode.tours) Cohort 1
+
+- **Sai Wai Yan Phyo** — [@saiwaiyanphyo](https://github.com/saiwaiyanphyo)
 
 ## License
 
